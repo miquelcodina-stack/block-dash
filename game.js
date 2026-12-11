@@ -42,9 +42,10 @@ function update(dt){
  if(state!=="running")return;
  const frame=dt/16.667;speed=Math.min(12.5,6+world/850);world+=speed*frame/UNIT;const move=speed*frame;
  player.vy+=.72*frame;player.y+=player.vy*frame;if(player.y>=GROUND-player.size){player.y=GROUND-player.size;player.vy=0;player.grounded=true;player.rotation=Math.round(player.rotation/(Math.PI/2))*(Math.PI/2)}else player.rotation+=.11*frame;
+ generator.nextX-=move;
+ for(const o of generator.queue)o.x-=move;
  generator.fill(world,speed);
- for(const o of generator.queue){if(!o.spawned&&o.x<1100){obstacles.push({...o,spawned:true})}}
- generator.queue=generator.queue.filter(o=>o.x>-100);
+ for(let i=generator.queue.length-1;i>=0;i--){const o=generator.queue[i];if(o.x<1100){obstacles.push(o);generator.queue.splice(i,1)}}
  for(const o of obstacles)o.x-=move;
  obstacles=obstacles.filter(o=>o.x>-70);
  for(const o of obstacles){if(!o.counted&&o.x+UNIT<PLAYER_X){o.counted=true;passed++;}}
