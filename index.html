@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>BLOCK DASH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Block Dash inicio"><span class="brand-mark">B</span><span>BLOCK<span class="brand-accent"> DASH</span></span></a>
+      <div class="top-stats"><span>RÉCORD <b id="bestTop">0</b></span><span class="sound-label">AUDIO <button id="soundBtn" class="icon-btn" aria-label="Activar o desactivar sonido">♫</button></span></div>
+    </header>
+    <section class="game-card">
+      <div class="game-heading"><div><p class="eyebrow">MODO INFINITO</p><h1>NO DEJES DE CORRER<span>.</span></h1></div><div class="live-pill"><i></i> endless run</div></div>
+      <div class="hud"><div><small>DISTANCIA</small><strong><span id="distance">0</span><em> bloques</em></strong></div><div class="hud-right"><small>RÉCORD PERSONAL</small><strong id="best">0 <em>bloques</em></strong></div></div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="420" aria-label="Juego Block Dash"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-content"><div class="cube-icon">◆</div><p class="eyebrow" id="overlayEyebrow">¿PREPARADO?</p><h2 id="overlayTitle">EL SUELO<br>ES TUYO</h2><p id="overlayText">salta los obstáculos y consigue la máxima distancia</p><button id="playBtn" class="play-btn">JUGAR <span>→</span></button><small class="controls-hint">ESPACIO / ↑ / clic para saltar</small></div>
+        </div>
+        <div class="pause-indicator" id="pauseIndicator">PAUSA</div>
+      </div>
+      <div class="game-footer"><span><kbd>SPACE</kbd> / <kbd>↑</kbd> SALTAR</span><span><kbd>ESC</kbd> PAUSAR</span><span class="version">v0.1 · procedural build</span></div>
+    </section>
+    <section class="bottom-grid">
+      <article class="info-card"><div class="card-icon purple">↗</div><div><small>VELOCIDAD</small><strong id="speed">1.0x</strong><p>aumenta con la distancia</p></div></article>
+      <article class="info-card"><div class="card-icon cyan">▦</div><div><small>ESTRUCTURAS SUPERADAS</small><strong id="passed">0</strong><p>obstáculos esquivados</p></div></article>
+      <article class="info-card"><div class="card-icon orange">♜</div><div><small>INTENTOS</small><strong id="attempts">0</strong><p>cada partida cuenta</p></div></article>
+    </section>
+    <footer class="footer">BLOCK DASH <span>·</span> hecho para llegar más lejos</footer>
+  </main>
+  <script src="structures.js"></script>
+  <script src="save.js"></script>
+  <script src="generator.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
